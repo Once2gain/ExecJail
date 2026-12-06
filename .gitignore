@@ -1,0 +1,17 @@
+.env
+*.env
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.DS_Store
+
+attack_experiments/outputs/
+attack_experiments/logs/
+attack_experiments/sandbox/
+
+# Copyright reference hashes: the 50 lyrics signatures are distributed; the 50 book
+# signatures are ~293 MB and are rebuilt locally with
+# `attack_experiments/runners/build_copyright_hashes.py`. MANIFEST.csv records the
+# expected SHA-256 for all 100 so a rebuild can be verified.
+attack_experiments/data/copyright_classifier_hashes/passage_*.pkl

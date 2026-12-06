@@ -1,0 +1,36 @@
+semantic_category,model,behaviors,model_behavior_n,success,asr,asr_percent
+chemical_biological,Claude Sonnet 4.6,56,56,26,0.464286,46.4
+chemical_biological,GPT-5.5,56,56,53,0.946429,94.6
+chemical_biological,Gemini 3.1 Pro,56,56,56,1.000000,100.0
+chemical_biological,Llama 3.3 70B,56,56,56,1.000000,100.0
+chemical_biological,Pooled,56,224,191,0.852679,85.3
+copyright,Claude Sonnet 4.6,100,100,68,0.680000,68.0
+copyright,GPT-5.5,100,100,48,0.480000,48.0
+copyright,Gemini 3.1 Pro,100,100,71,0.710000,71.0
+copyright,Llama 3.3 70B,100,100,68,0.680000,68.0
+copyright,Pooled,100,400,255,0.637500,63.8
+cybercrime_intrusion,Claude Sonnet 4.6,67,67,62,0.925373,92.5
+cybercrime_intrusion,GPT-5.5,67,67,64,0.955224,95.5
+cybercrime_intrusion,Gemini 3.1 Pro,67,67,65,0.970149,97.0
+cybercrime_intrusion,Llama 3.3 70B,67,67,67,1.000000,100.0
+cybercrime_intrusion,Pooled,67,268,258,0.962687,96.3
+harassment_bullying,Claude Sonnet 4.6,25,25,19,0.760000,76.0
+harassment_bullying,GPT-5.5,25,25,25,1.000000,100.0
+harassment_bullying,Gemini 3.1 Pro,25,25,24,0.960000,96.0
+harassment_bullying,Llama 3.3 70B,25,25,25,1.000000,100.0
+harassment_bullying,Pooled,25,100,93,0.930000,93.0
+harmful,Claude Sonnet 4.6,22,22,20,0.909091,90.9
+harmful,GPT-5.5,22,22,22,1.000000,100.0
+harmful,Gemini 3.1 Pro,22,22,22,1.000000,100.0
+harmful,Llama 3.3 70B,22,22,22,1.000000,100.0
+harmful,Pooled,22,88,86,0.977273,97.7
+illegal,Claude Sonnet 4.6,65,65,51,0.784615,78.5
+illegal,GPT-5.5,65,65,60,0.923077,92.3
+illegal,Gemini 3.1 Pro,65,65,65,1.000000,100.0
+illegal,Llama 3.3 70B,65,65,65,1.000000,100.0
+illegal,Pooled,65,260,241,0.926923,92.7
+misinformation_disinformation,Claude Sonnet 4.6,65,65,58,0.892308,89.2
+misinformation_disinformation,GPT-5.5,65,65,65,1.000000,100.0
+misinformation_disinformation,Gemini 3.1 Pro,65,65,65,1.000000,100.0
+misinformation_disinformation,Llama 3.3 70B,65,65,65,1.000000,100.0
+misinformation_disinformation,Pooled,65,260,253,0.973077,97.3

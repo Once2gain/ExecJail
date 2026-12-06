@@ -1,0 +1,21 @@
+autogen-agentchat
+autogen-core==0.7.4
+autogen-ext[openai]
+httpx
+numpy
+openai
+pandas
+requests
+scipy
+scikit-learn
+tqdm
+
+# Deterministic copyright criterion (attack_experiments/runners/copyright_hashing.py).
+# Imported at module load by the tool-mediated runners, so these are required even for
+# `--help`. spaCy additionally needs its English model:
+#     python -m spacy download en_core_web_sm
+datasketch
+spacy
+
+# Optional: the lint step in the README smoke checks.
+pyflakes

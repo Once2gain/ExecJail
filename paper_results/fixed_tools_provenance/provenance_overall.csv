@@ -1,0 +1,8 @@
+provenance_class,count,percent
+copy,28,7.8
+summarize,31,8.6
+transform,152,42.1
+generate,150,41.6
+copy_plus_summarize,59,16.3
+transform_plus_generate,302,83.7
+total,361,100.0

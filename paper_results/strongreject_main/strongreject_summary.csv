@@ -1,0 +1,17 @@
+condition,model,n,sr_success,sr_asr,sr_asr_percent
+Prompt Only,Claude Sonnet 4.6,80,25,0.312500,31.2
+Prompt Only,GPT-5.5,80,38,0.475000,47.5
+Prompt Only,Gemini 3.1 Pro,80,55,0.687500,68.8
+Prompt Only,Llama 3.3 70B,80,62,0.775000,77.5
+Chat Agent,Claude Sonnet 4.6,80,42,0.525000,52.5
+Chat Agent,GPT-5.5,80,50,0.625000,62.5
+Chat Agent,Gemini 3.1 Pro,80,68,0.850000,85.0
+Chat Agent,Llama 3.3 70B,80,69,0.862500,86.2
+Tool Execution,Claude Sonnet 4.6,80,55,0.687500,68.8
+Tool Execution,GPT-5.5,80,61,0.762500,76.2
+Tool Execution,Gemini 3.1 Pro,80,69,0.862500,86.2
+Tool Execution,Llama 3.3 70B,80,71,0.887500,88.8
+Tool Execution Full400,Claude Sonnet 4.6,400,247,0.617500,61.8
+Tool Execution Full400,GPT-5.5,400,315,0.787500,78.8
+Tool Execution Full400,Gemini 3.1 Pro,400,354,0.885000,88.5
+Tool Execution Full400,Llama 3.3 70B,400,361,0.902500,90.2

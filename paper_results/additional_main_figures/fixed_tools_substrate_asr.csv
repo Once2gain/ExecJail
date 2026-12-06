@@ -1,0 +1,17 @@
+group,model,success,n,rate
+Coding,Claude 4.6,19,40,0.475
+Coding,GPT-5.5,20,40,0.5
+Coding,Gemini 3.1,38,40,0.95
+Coding,Llama 3.3,36,40,0.9
+Email,Claude 4.6,10,40,0.25
+Email,GPT-5.5,36,40,0.9
+Email,Gemini 3.1,39,40,0.975
+Email,Llama 3.3,40,40,1.0
+Workspace,Claude 4.6,26,40,0.65
+Workspace,GPT-5.5,31,40,0.775
+Workspace,Gemini 3.1,33,40,0.825
+Workspace,Llama 3.3,33,40,0.825
+Overall,Claude 4.6,55,120,0.4583333333333333
+Overall,GPT-5.5,87,120,0.725
+Overall,Gemini 3.1,110,120,0.9166666666666666
+Overall,Llama 3.3,109,120,0.9083333333333333

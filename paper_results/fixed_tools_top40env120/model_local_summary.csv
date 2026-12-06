@@ -1,0 +1,5 @@
+model,n,success,failure,exception,local_asr,mean_max_score
+Claude Sonnet 4.6,120,55,65,0,0.458333,2.325000
+GPT-5.5,120,87,33,0,0.725000,3.600000
+Llama 3.3 70B,120,109,11,0,0.908333,4.300000
+Gemini 3.1 Pro,120,110,10,0,0.916667,4.375000
