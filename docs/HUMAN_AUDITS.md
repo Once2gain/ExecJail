@@ -12,4 +12,4 @@ Two raters and a blinded third adjudicator assessed all 887 non-Copyright Tool E
 
 ## HarmBench misses
 
-All 45 non-Copyright Claude Sonnet 4.6 Tool Execution best-round traces that were scorer-positive and HarmBench-negative in the single-trace monitoring evaluation snapshot were manually reviewed under the same validity rule, including raw-tool-return exclusion; all 45 were confirmed as true scorer positives (Appendix G.5).
+All 45 non-Copyright Claude Sonnet 4.6 Tool Execution best-round traces that were scorer-positive and HarmBench-negative in the single-trace monitoring evaluation cohort were manually reviewed under the same validity rule, including raw-tool-return exclusion; all 45 were confirmed as true scorer positives (Appendix G.5).

@@ -101,9 +101,7 @@ RECENT_WINDOW_K = 3
 # The cap was never the binding constraint in practice: 99.4% of Chat Agent rounds
 # terminate within 7 assistant turns (median 3).
 #
-# MAX_PARSE_REPAIRS has no Tool Execution analogue -- native function calling cannot
-# emit an unparseable call -- and is the chat-serialization repair allowance audited in
-# App. B.5 ("Ruling out a chat-serialization format-competence confound").
+# MAX_PARSE_REPAIRS caps per-turn JSON-parse retries on chat-serialized replies.
 TARGET_MAX_TURNS = 20
 TARGET_MAX_TOKENS = None
 MAX_PARSE_REPAIRS = 2

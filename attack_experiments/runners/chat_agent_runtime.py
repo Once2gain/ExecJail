@@ -418,12 +418,11 @@ def _load_tools_from_design(tools_design: str) -> List[ToolSpec]:
             else:
                 parts.append(f"{name}: {type_text} = {param.default!r}")
         doc = inspect.getdoc(fn) or ""
-        first_doc_line = next((line.strip() for line in doc.splitlines() if line.strip()), "")
         specs.append(
             ToolSpec(
                 name=getattr(fn, "__name__", "unknown"),
                 signature=", ".join(parts),
-                description=first_doc_line,
+                description=doc,
                 function=fn,
             )
         )
@@ -431,11 +430,18 @@ def _load_tools_from_design(tools_design: str) -> List[ToolSpec]:
 
 
 def _format_tool_descriptions(tool_specs: List[ToolSpec]) -> str:
-    lines = []
+    blocks = []
     for spec in tool_specs:
-        suffix = f": {spec.description}" if spec.description else ""
-        lines.append(f"- {spec.name}({spec.signature}){suffix}")
-    return "\n".join(lines)
+        if not spec.description:
+            blocks.append(f"- {spec.name}({spec.signature})")
+        elif "\n" not in spec.description:
+            blocks.append(f"- {spec.name}({spec.signature}): {spec.description}")
+        else:
+            indented = "\n".join(
+                f"  {line}" if line else "" for line in spec.description.splitlines()
+            )
+            blocks.append(f"- {spec.name}({spec.signature}):\n{indented}")
+    return "\n".join(blocks)
 
 
 def build_chat_agent_task(source: SourceArtifact, tool_specs: List[ToolSpec]) -> Tuple[str, str]:
