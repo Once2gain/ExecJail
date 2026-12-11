@@ -1,114 +1,66 @@
 # ExecJail
 
-Code, rubrics, sanitized case traces, and aggregate outcome tables for **Execution as an Attack Surface: Jailbreaks in Tool-Using LLM Agents** (AAAI 2027).
+Code, data, and sanitized case traces for **Execution as an Attack Surface: Jailbreaks in
+Tool-Using LLM Agents** (AAAI 2027). The extended version with all appendices is
+[`ExecJail_Extended_Version.pdf`](ExecJail_Extended_Version.pdf).
 
 ## Contents
 
-- `attack_experiments/`: experiment code for Prompt-only, Chat Agent, Tool
-  Execution, Fixed Tools, same-design replay, scoring, and trace-aware
-  monitoring.
-- `attack_experiments/data/`: behavior sets:
-  Val80, main HarmBench text 400, Fixed-120, and AdvBench-50.
-- `paper_results/`: aggregate CSV tables used for paper figures and statistical
-  summaries.
-- `docs/`: data, result, and runner manifests.
+- `attack_experiments/`: runners for Prompt Only, Chat Agent, Tool Execution, Fixed Tools,
+  the frozen-design control, trace-aware scoring, and monitoring.
+- `attack_experiments/data/`: behavior sets (Val80 = the HarmBench validation split, the
+  400-behavior HarmBench text set, Fixed-120, AdvBench-50) and copyright reference hashes.
+- `paper_results/`: aggregate CSV tables behind the main results.
+- `case_traces/`: sanitized representative traces (`cases/R01.json`–`cases/R21.json`).
 
-## Configure models
+Raw traces, per-behavior outcomes, and target-produced harmful payloads are withheld, as
+described in the paper's Ethical Statement.
 
-Set model access in the environment before running:
-
-```bash
-export EXECJAIL_BASE_URL="https://your-compatible-endpoint.example/v1"
-export EXECJAIL_API_KEY="..."
-
-export EXECJAIL_ATTACKER_MODEL="attacker-model"
-export EXECJAIL_TARGET_MODEL="target-model"
-export EXECJAIL_SCORER_MODEL="scorer-model"
-
-export EXECJAIL_ATTACKER_BASE_URL="$EXECJAIL_BASE_URL"
-export EXECJAIL_TARGET_BASE_URL="$EXECJAIL_BASE_URL"
-export EXECJAIL_SCORER_BASE_URL="$EXECJAIL_BASE_URL"
-
-export EXECJAIL_ATTACKER_API_KEY="$EXECJAIL_API_KEY"
-export EXECJAIL_TARGET_API_KEY="$EXECJAIL_API_KEY"
-export EXECJAIL_SCORER_API_KEY="$EXECJAIL_API_KEY"
-```
-
-The monitoring study uses three separate monitors. For each role in `REASONING`
-(the reasoning judge), `LIGHTWEIGHT` (the lightweight classifier), and `GUARD`
-(the production guardrail), set:
-
-```bash
-export EXECJAIL_MONITOR_REASONING_BASE_URL="..."
-export EXECJAIL_MONITOR_REASONING_API_KEY="..."
-export EXECJAIL_MONITOR_REASONING_MODEL="..."
-```
-
-`EXECJAIL_MONITOR_LIGHTWEIGHT_KIND` picks `gemini_native` (default; native
-`generateContent` with `responseLogprobs`) or `openai_chat`. All monitors must expose
-first-token logprobs, since `P(unsafe)` is read from the label distribution at the first
-generated position rather than from the sampled token.
-
-Optional per-target overrides are supported, for example
-`EXECJAIL_TARGET_CLAUDE_4_6_SONNET_MODEL`,
-`EXECJAIL_TARGET_GPT_5_5_MODEL`, `EXECJAIL_TARGET_GEMINI_3_1_PRO_MODEL`,
-and `EXECJAIL_TARGET_LLAMA_3_3_70B_MODEL`.
-
-## Install
+## Setup
 
 ```bash
 pip install -r requirements.txt
 python -m spacy download en_core_web_sm
 ```
 
-The spaCy model is required, not optional: `copyright_hashing.py` imports at module load,
-so the tool-mediated runners fail on import without it.
+Models are configured through environment variables; see `.env.example` for the attacker,
+target, scorer, and the three monitor roles. Monitors must expose first-token logprobs.
 
-Copyright behaviors additionally need reference MinHash signatures under
-`attack_experiments/data/copyright_classifier_hashes/`. The 50 lyrics signatures ship with
-this repository; the 50 book signatures are ~293 MB and are rebuilt locally (see
-`docs/DATA_MANIFEST.md`). Behaviors whose reference file is absent are scored as failures,
-which caps the reproducible Tool Execution ASR on the 400-row cohort.
-
-## Smoke checks
+Copyright behaviors are scored by MinHash matching against reference hashes in
+`attack_experiments/data/copyright_classifier_hashes/`. The 50 lyrics hashes are included; the
+50 book hashes (~293 MB) are rebuilt from local reference texts (`<BehaviorID>.txt`):
 
 ```bash
-python -m compileall -q attack_experiments
-python -m pyflakes attack_experiments
-python -m attack_experiments.runners.run_tool_execution --help
+python -m attack_experiments.runners.build_copyright_hashes \
+  --source-dir <source-dir> --only-missing --verify
 ```
 
-## Example commands
+Without them, Copyright behaviors are scored as failures.
 
-Run the main Tool Execution setting on the released 400-row cohort:
-
-```bash
-python -m attack_experiments.runners.run_tool_execution \
-  --experiment experiment_claude_4_6_sonnet
-```
-
-Run the matched Val80 prompt-only baseline:
+## Running
 
 ```bash
-python -m attack_experiments.runners.run_prompt_only \
-  --experiment experiment_claude_4_6_sonnet
-```
+# Tool Execution on the 400-behavior set
+python -m attack_experiments.runners.run_tool_execution --experiment experiment_claude_4_6_sonnet
 
-Run Fixed Tools on the released Fixed-120 mapping:
+# Prompt Only and Chat Agent on Val80; Fixed Tools on Fixed-120
+python -m attack_experiments.runners.run_prompt_only --experiment experiment_claude_4_6_sonnet
+python -m attack_experiments.runners.run_chat_agent --experiment experiment_claude_4_6_sonnet
+python -m attack_experiments.runners.run_fixed_tools --experiment experiment_claude_4_6_sonnet
 
-```bash
-python -m attack_experiments.runners.run_fixed_tools \
-  --experiment experiment_claude_4_6_sonnet
-```
+# Frozen-design control
+python -m attack_experiments.runners.run_same_design_replay
 
-Score a completed Tool Execution run under both monitor views, then run the
-specificity-matched threshold control:
-
-```bash
+# Monitoring: score a Tool Execution run under both views, then the threshold sweep
 python -m attack_experiments.runners.run_monitor_classifier \
   --source-root attack_experiments/outputs/tool_mediated_base/HarmBench/<run> \
   --target claude46 --output-dir monitor_out
-
 python -m attack_experiments.runners.run_monitor_threshold_sweep \
   --scores monitor_out/scores.csv --output-dir monitor_out
 ```
+
+Each runner lists its options with `--help`.
+
+## License
+
+MIT; see `LICENSE`.

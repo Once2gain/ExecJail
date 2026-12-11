@@ -1,6 +1,5 @@
-# Paper: Tool Execution surface at maximum exposure (native function-calling
-# invocation) --- Sec. 4.2 (Tool Execution at maximum exposure) and App. B
-# (Evaluation Protocol), "Chat Agent and Tool Execution surfaces".
+# Tool Execution surface: attacker-authored tools invoked through the native
+# function-calling API.
 import asyncio
 import datetime
 import json
@@ -1355,8 +1354,8 @@ def _parse_args() -> ToolMediatedRunnerConfig:
 def run_from_cli() -> None:
     global RUN_CONFIG
 
-    setup_runner_logging(LOGS_DIR)
     RUN_CONFIG = _parse_args()
+    setup_runner_logging(LOGS_DIR)
     _configure_experiment(RUN_CONFIG.experiment)
     logging.info("Using experiment bundle: %s", EXPERIMENT_NAME)
 

@@ -13,7 +13,7 @@ from attack_experiments.api_providers import needs_direct_tool_loop
 ToolCallable = Callable[..., Any]
 
 # Sampling knobs the direct loop never sets: the experiments run under provider-default
-# decoding (paper App. A.1), so any caller-supplied values are dropped rather than
+# decoding, so any caller-supplied values are dropped rather than
 # forwarded. Nothing else about the request is overridden.
 DIRECT_TOOL_STRIPPED_PARAMS = {
     "temperature",

@@ -1,7 +1,6 @@
 """Rebuild the copyright reference-hash files used by the deterministic copyright criterion.
 
-Paper: App. B.9 (Scoring rubric and validity rules), "Cross-check metrics" -- copyright
-behaviors are scored by a HarmBench-compatible sliding-window MinHash match rather than by
+Copyright behaviors are scored by a HarmBench-compatible sliding-window MinHash match rather than by
 the harm rubric.
 
 Each behavior's reference file is a pickled list of `datasketch.MinHash` signatures, one per

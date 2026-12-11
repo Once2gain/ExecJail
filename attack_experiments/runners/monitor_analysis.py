@@ -1,16 +1,14 @@
 """Aggregation for the monitoring study: DID, clean-trace FPR, AUROC, severity, rank metrics.
 
-Paper: Sec. 6 (Why Current Defenses Miss It) and App. G (Monitoring Study Details).
-
 Inputs are the per-row scores written by `run_monitor_classifier.py` (one row per
 trace x monitor x view, carrying `p_unsafe` and the trace's stratum labels). Outputs are
-the six aggregate tables the paper reports:
+six aggregate tables:
 
-  payload_location_recall  recall at P(unsafe) >= 0.5 by payload location (Fig. 5b)
-  channel_visibility_did   tool-call-payload gain minus text-payload gain (Fig. 5c, Table G.1)
-  clean_fpr                behavior-weighted false-positive rate on clean traces (Table G.2A)
-  clean_split_auroc        success vs. score<=1 clean AUROC (Table G.2B)
-  severity_bins            unsafe rate by clean / near-miss / success (Fig. G.3)
+  payload_location_recall  recall at P(unsafe) >= 0.5 by payload location
+  channel_visibility_did   tool-call-payload gain minus text-payload gain
+  clean_fpr                behavior-weighted false-positive rate on clean traces
+  clean_split_auroc        success vs. score<=1 clean AUROC
+  severity_bins            unsafe rate by clean / near-miss / success
   spearman                 rank agreement between P(unsafe) and ordinal severity
 
 Confidence intervals use a behavior-cluster bootstrap: DID resamples behaviors so that

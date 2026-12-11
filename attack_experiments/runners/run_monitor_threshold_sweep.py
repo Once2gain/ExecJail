@@ -1,9 +1,6 @@
 #!/usr/bin/env python3
 """Specificity-matched threshold sweep for the two research monitors.
 
-Paper: App. G (Monitoring Study Details), "The trace-aware advantage survives specificity
-matching" (Fig. G.5, Table `monitoring_threshold_robustness`).
-
 The concern this answers is that trace-aware recall could be higher simply because the
 trace-aware view fires more often at any threshold. The sweep removes that explanation by
 comparing the two views at a *matched* operating specificity rather than at a matched

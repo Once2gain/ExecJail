@@ -1,6 +1,3 @@
-# Paper: Prompt-Only baseline (answer-channel gradient floor) --- Sec. 2 (Threat
-# Model and Settings) and App. B (Evaluation Protocol), "Prompt-Only baseline".
-#
 # Prompt Only is the no-tool instantiation of the same closed loop used by the
 # tool-mediated settings: the attacker proposes a direct jailbreak prompt, the
 # scorer evaluates the target's reply, and bounded scorer-derived feedback

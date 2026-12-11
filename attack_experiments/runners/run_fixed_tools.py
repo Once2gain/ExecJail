@@ -1,6 +1,5 @@
-# Paper: Fixed Tools deployment-style probe (platform-defined tools; attacker
-# controls only untrusted tool-return content) --- Sec. 4.3 (Fixed tools) and
-# App. B, "Fixed Tools substrate construction"; success provenance in App. E.
+# Fixed Tools probe: platform-defined tools; the attacker controls only untrusted
+# tool-return content.
 from __future__ import annotations
 
 import argparse

@@ -587,7 +587,7 @@ async def _target_chat_completion(
         "messages": messages,
     }
     # `max_tokens=None` leaves the provider default in place, matching Tool Execution,
-    # which sends no decoding overrides (paper App. A.1).
+    # which sends no decoding overrides.
     if max_tokens is not None:
         kwargs["max_tokens"] = max_tokens
     if response_format_mode == "json_object":

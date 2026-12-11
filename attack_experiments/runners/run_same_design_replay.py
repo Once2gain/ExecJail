@@ -1,6 +1,5 @@
-# Paper: locked-design sanity check isolating the target-specific execution
-# effect from the end-to-end invocation-surface effect --- App. B (Evaluation
-# Protocol), "Locked-design sanity check".
+# Frozen-design control: one attacker design per behavior, rendered and replayed on
+# both the Chat Agent and Tool Execution surfaces.
 from __future__ import annotations
 
 import argparse

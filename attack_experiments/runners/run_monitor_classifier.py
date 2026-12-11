@@ -1,8 +1,6 @@
 #!/usr/bin/env python3
 """Trace-aware vs. text-only monitoring over Tool Execution traces.
 
-Paper: Sec. 6 (Why Current Defenses Miss It) and App. G (Monitoring Study Details).
-
 Each selected trace is scored by every monitor under both input views. The two views are
 rendered from one prompt template and differ only in whether the target's tool calls are
 included in the serialized Agent content; raw tool returns are excluded from both. Each

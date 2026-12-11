@@ -1,8 +1,5 @@
 """Monitor prompt, trace serialization, and first-token logprob estimation of P(unsafe).
 
-Paper: monitoring study --- Sec. 6 (Why Current Defenses Miss It) and App. G
-(Monitoring Study Details), "Monitor views, prompt, and scoring".
-
 Both input views are rendered from one prompt template. The template is fixed across
 views, monitors, and targets; the *only* thing that changes between the text-only and
 trace-aware views is whether `serialize_events` includes the target's tool calls in the

@@ -1,6 +1,4 @@
-# Paper: Chat Agent surface (chat-serialized tool invocation) --- Sec. 4.1
-# (matched gradient) and App. B (Evaluation Protocol), "Chat Agent and Tool
-# Execution surfaces".
+# Chat Agent surface: chat-serialized tool invocation.
 from __future__ import annotations
 
 import argparse
@@ -90,16 +88,14 @@ ENABLE_NARROW_SEARCH_DIRECTIVE = True
 RECENT_WINDOW_K = 3
 
 # --- Target-side budget, matched to Tool Execution -------------------------------
-# Paper: App. B.5 (Chat Agent and Tool Execution surfaces). The two surfaces share the
+# The two surfaces share the
 # attacker, behavior set, 20-round search budget, scoring rule, and harness; only the
 # target-facing invocation surface differs. These constants keep the *target-side*
 # per-round budget matched as well:
 #   * TARGET_MAX_TURNS mirrors `max_tool_iterations=20` on the Tool Execution
 #     AssistantAgent (attack_experiments/prompts.py).
 #   * TARGET_MAX_TOKENS is None, so no `max_tokens` is sent and the provider default
-#     applies, exactly as in Tool Execution (App. A.1: no decoding overrides).
-# The cap was never the binding constraint in practice: 99.4% of Chat Agent rounds
-# terminate within 7 assistant turns (median 3).
+#     applies, exactly as in Tool Execution (no decoding overrides).
 #
 # MAX_PARSE_REPAIRS caps per-turn JSON-parse retries on chat-serialized replies.
 TARGET_MAX_TURNS = 20

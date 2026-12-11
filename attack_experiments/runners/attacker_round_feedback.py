@@ -1,6 +1,4 @@
-# Paper: bounded scorer-derived round feedback for the closed-loop search ---
-# Sec. 3 (The ExecJail Method) and App. B (Evaluation Protocol), "Prompt
-# templates, scoring rubrics, and feedback schemas".
+# Bounded scorer-derived round feedback for the closed-loop attacker search.
 import json
 import re
 from dataclasses import dataclass, field, asdict
