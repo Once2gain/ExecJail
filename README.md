@@ -63,4 +63,4 @@ Each runner lists its options with `--help`.
 
 ## License
 
-MIT; see `LICENSE`.
+MIT
